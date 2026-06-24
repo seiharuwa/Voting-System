@@ -1,0 +1,76 @@
+Here's a comprehensive description of your Voting System:
+
+---
+
+## 🗳️ Voting System — Project Description
+
+**Overview**
+
+A desktop-based electronic voting application built with **Python** and **[Flet](https://flet.dev/)** (a Flutter-powered UI framework). It provides a complete end-to-end election management platform with separate experiences for voters and administrators, backed by a **MySQL database**.
+
+---
+
+**Tech Stack**
+- **UI Framework:** Flet (Python)
+- **Database:** MySQL (via `mysql-connector-python`)
+- **Email:** SMTP / Gmail (for OTP/verification codes)
+- **PDF Export:** ReportLab
+- **Auth:** Custom session-based authentication
+
+---
+
+**Key Features**
+
+**Authentication & User Management**
+- User registration with name, email, address, and password
+- Secure login with role-based routing (voter vs. admin)
+- Forgot password flow with email-based OTP verification
+- Password reset and success confirmation screens
+- A hardcoded predefined admin account (`admin@votingsystem.com`)
+
+**Voter Dashboard**
+- Overview with live election stats
+- Browse and view all candidates with details (position, party, campaign promise)
+- Cast a vote for one candidate (one-vote enforcement per session)
+- Download election results as PDF or CSV
+
+**Admin Dashboard**
+- Full candidate management — add, edit, and delete candidates with avatar upload support
+- Real-time vote tracking across all candidates
+- Reset all votes for a new election
+- Export results to PDF (via ReportLab) or CSV
+- Live election stats visible at a glance
+
+**Shared State**
+- `election_store.py` acts as a central in-memory store for candidates and votes, using a listener/observer pattern so both dashboards stay in sync in real time without a page refresh.
+
+---
+
+**Application Flow**
+
+```
+App Launch
+  └─ Auth Page (Login + Register side-by-side)
+        ├─ Login → Role check → Admin Dashboard or Voter Dashboard
+        ├─ Register → Account Created confirmation
+        └─ Forgot Password → OTP → Reset Password → Success → Login
+```
+
+---
+
+**File Structure Summary**
+
+| File | Purpose |
+|---|---|
+| `main.py` | App entry point |
+| `auth_ui.py` | Navigation/state controller |
+| `auth_service.py` | Login & registration logic |
+| `db.py` | MySQL connection |
+| `email_service.py` | OTP generation & email sending |
+| `election_store.py` | Shared candidate/vote state |
+| `admin_dashboard.py` | Admin UI |
+| `user_dashboard.py` | Voter UI |
+| `vote_candidate.py` | Voting screen |
+| `view_candidates.py` | Candidate listing |
+| `download_results.py` | Export results UI |
+| `login/register/forgot_password/reset_password/*.py` | Auth screens |
